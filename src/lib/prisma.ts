@@ -10,8 +10,9 @@ const adapter = new PrismaMariaDb({
   password: process.env.DATABASE_PASSWORD,
   database: process.env.DATABASE_NAME,
   connectionLimit: 2,
-  ssl: process.env.DATABASE_CA ? { ca: process.env.DATABASE_CA } : undefined,
-  connectTimeout: 10000,
+  connectTimeout: 20000,
+  acquireTimeout: 20000,
+  ssl: { minVersion: "TLSv1.2", rejectUnauthorized: true },
 });
 
 export const prisma = globalForPrisma.prisma ?? new PrismaClient({ adapter });
